@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Коктейли на ДР Малого — Специальное меню</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FDF6E9;
+      --bg-card: #FFFBF4;
+      --text-dark: #2C241E;
+      --text-muted: #6E5D50;
+      --accent-orange: #E06D3B;
+      --accent-orange-dark: #C85A2B;
+      --accent-lime: #6BA368;
+      --accent-lime-dark: #548752;
+      --accent-gold: #D4A359;
+      --border-warm: #EADBC8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(212, 163, 89, 0.16) 0%, transparent 36%),
+        radial-gradient(circle at 85% 25%, rgba(224, 109, 59, 0.10) 0%, transparent 36%),
+        radial-gradient(circle at 50% 90%, rgba(107, 163, 104, 0.12) 0%, transparent 40%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .card-warm {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-warm);
+      box-shadow: 0 8px 24px -8px rgba(44, 36, 30, 0.08), 0 2px 6px rgba(44, 36, 30, 0.04);
+      border-radius: 1.25rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card-warm:hover {
+      border-color: var(--accent-gold);
+      box-shadow: 0 12px 28px -8px rgba(44, 36, 30, 0.12), 0 4px 10px rgba(44, 36, 30, 0.05);
+    }
+
+    .divider-ornament {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--accent-gold);
+    }
+    .divider-ornament::before,
+    .divider-ornament::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+      opacity: 0.6;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-orange), #E87D4B);
+      color: #FFFBF4;
+      box-shadow: 0 4px 12px rgba(224, 109, 59, 0.35);
+      transition: all 0.16s ease;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--accent-orange-dark), var(--accent-orange));
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(224, 109, 59, 0.4);
+    }
+    .btn-primary:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .btn-lime {
+      background: linear-gradient(135deg, var(--accent-lime), #7BB578);
+      color: #FFFBF4;
+      box-shadow: 0 4px 12px rgba(107, 163, 104, 0.35);
+      transition: all 0.16s ease;
+    }
+    .btn-lime:hover {
+      background: linear-gradient(135deg, var(--accent-lime-dark), var(--accent-lime));
+      transform: translateY(-1px);
+    }
+    .btn-lime:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .tab-active {
+      background-color: var(--text-dark);
+      color: var(--bg-cream);
+      box-shadow: 0 4px 12px rgba(44, 36, 30, 0.22);
+    }
+    .tab-inactive {
+      background-color: rgba(255, 251, 244, 0.85);
+      color: var(--text-muted);
+      border: 1.5px solid var(--border-warm);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop {
+      animation: popIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .animate-pulse-soft {
+      animation: pulseSoft 2s infinite ease-in-out;
+    }
+
+    .bunting-strip {
+      display: flex;
+      justify-content: center;
+      gap: 0.35rem;
+      overflow: hidden;
+      padding-bottom: 0.25rem;
+    }
+    .bunting-flag {
+      width: 0;
+      height: 0;
+      border-left: 11px solid transparent;
+      border-right: 11px solid transparent;
+      border-top: 18px solid var(--accent-orange);
+      border-radius: 2px;
+      opacity: 0.88;
+    }
+    .bunting-flag:nth-child(3n+2) { border-top-color: var(--accent-gold); }
+    .bunting-flag:nth-child(3n+3) { border-top-color: var(--accent-lime); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-warm); border-radius: 999px; }
+  </style>
+</head>
+<body class="pb-16">
+  <!-- Decorative top bunting -->
+  <div class="w-full max-w-2xl mx-auto px-2 pt-2 select-none" aria-hidden="true">
+    <div class="bunting-strip">
+      <div class="bunting-flag"></div>
+      <div class="bunting-flag"></div>
+      <div class="bunting-flag"></div>
+      <div class="bunting-flag"></div>
+      <div class="bunting-flag"></div>
+      <div class="bunting-flag"></div>
+      <div class="bunting-flag"></div>
+      <div class="bunting-flag"></div>
+      <div class="bunting-flag"></div>
+      <div class="bunting-flag"></div>
+      <div class="bunting-flag"></div>
+      <div class="bunting-flag"></div>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="w-full max-w-2xl mx-auto px-4 pt-2">
+    <!-- Header -->
+    <header class="text-center mb-5 relative">
+      <div class="inline-flex items-center gap-2 text-xl mb-1 select-none" aria-hidden="true">
+        <span>✨</span><span>🎉</span><span>🥳</span><span>✨</span>
+      </div>
+      <h1 class="font-display text-3xl sm:text-4xl text-[#2C241E] leading-tight uppercase tracking-tight">
+        Коктейли<br>на ДР Малого
+      </h1>
+      <div class="mt-2.5 inline-block px-4 py-1 rounded-full bg-[#F3E5D0] border border-[#D4A359]/60 text-[#2C241E] text-xs font-bold tracking-widest uppercase shadow-sm">
+        Специальное меню
+      </div>
+
+      <!-- Share Button -->
+      <div class="mt-3 flex justify-center">
+        <button id="shareBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6E5D50] hover:text-[#2C241E] bg-[#FFFBF4] border border-[#EADBC8] px-3.5 py-2 rounded-full shadow-sm active:scale-95 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+          </svg>
+          Поделиться ссылкой
+        </button>
+      </div>
+    </header>
+
+    <!-- Mode Switch Tabs -->
+    <nav class="flex gap-2.5 mb-6 bg-[#F3E6D3]/70 p-1.5 rounded-2xl border border-[#EADBC8]" aria-label="Режимы приложения">
+      <button id="tabGuest" type="button" class="flex-1 py-3 px-3 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 tab-active">
+        <span>🍸</span>
+        <span>Заказать коктейль</span>
+      </button>
+      <button id="tabBartender" type="button" class="flex-1 py-3 px-3 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 tab-inactive relative">
+        <span>🧑‍🍳</span>
+        <span>Очередь / Бармен</span>
+        <span id="bartenderBadge" class="hidden ml-1 min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#E06D3B] text-white text-xs font-extrabold items-center justify-center animate-pulse-soft shadow-sm">0</span>
+      </button>
+    </nav>
+
+    <!-- Connection Status -->
+    <div id="syncStatus" class="hidden mb-4 text-center text-xs font-semibold text-[#6E5D50] bg-[#FFFBF4]/90 border border-[#EADBC8] rounded-xl py-2 px-3">
+      Подключение к онлайн-очереди...
+    </div>
+
+    <!-- ===================== GUEST VIEW ===================== -->
+    <main id="guestView" class="space-y-5">
+      <!-- Guest Name Card -->
+      <section class="card-warm p-4 sm:p-5">
+        <label for="guestNameInput" class="block text-xs font-extrabold uppercase tracking-wider text-[#6E5D50] mb-2">
+          Как вас зовут? <span class="text-[#E06D3B]">*</span>
+        </label>
+        <input
+          id="guestNameInput"
+          type="text"
+          maxlength="32"
+          placeholder="Например: Саша, Аня, Дима..."
+          class="w-full bg-[#FDF6E9] border-2 border-[#EADBC8] focus:border-[#E06D3B] focus:outline-none rounded-xl px-4 py-3 text-base font-semibold text-[#2C241E] placeholder-[#A89686] transition"
+        />
+        <p class="mt-2 text-xs text-[#8A7767]">
+          Имя запомнится на этом телефоне, чтобы бармен точно знал, кому отдавать коктейль 🍹
+        </p>
+      </section>
+
+      <!-- My Orders Section -->
+      <section id="myOrdersSection" class="hidden space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#2C241E] flex items-center gap-2">
+            <span>🧾</span> Мои заказы
+          </h2>
+          <span id="myOrdersCount" class="text-xs font-bold text-[#6E5D50] bg-[#F3E5D0] px-2.5 py-0.5 rounded-full">0</span>
+        </div>
+        <div id="myOrdersList" class="space-y-2.5"></div>
+        <div class="divider-ornament text-sm pt-1">✦</div>
+      </section>
+
+      <!-- Cocktail Menu List -->
+      <section class="space-y-3.5" aria-label="Меню коктейлей">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#2C241E]">
+            Выберите коктейль
+          </h2>
+          <span class="text-xs font-semibold text-[#8A7767]">8 позиций</span>
+        </div>
+        <div id="menuList" class="space-y-3.5"></div>
+      </section>
+    </main>
+
+    <!-- ===================== BARTENDER VIEW ===================== -->
+    <main id="bartenderView" class="hidden space-y-4">
+      <!-- Bartender Controls -->
+      <section class="card-warm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-extrabold text-[#2C241E] flex items-center gap-2">
+            <span>📋</span> Очередь заказов
+          </h2>
+          <p class="text-xs text-[#6E5D50] mt-0.5">Обновляется в реальном времени</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Sound Toggle -->
+          <button id="soundToggleBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-xl border border-[#EADBC8] bg-[#FDF6E9] text-[#2C241E] active:scale-95 transition">
+            <span id="soundIcon">🔔</span>
+            <span id="soundText">Звук: Вкл</span>
+          </button>
+
+          <!-- Clear Completed Button -->
+          <button id="clearCompletedBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-xl border border-[#E06D3B]/30 bg-[#E06D3B]/10 text-[#C85A2B] hover:bg-[#E06D3B]/20 active:scale-95 transition">
+            <span>🧹</span>
+            <span>Очистить забранные</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Filters -->
+      <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar" role="tablist" aria-label="Фильтр заказов">
+        <button data-filter="pending" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-[#2C241E] text-[#FDF6E9] shadow-sm">
+          Активные (<span id="countPending">0</span>)
+        </button>
+        <button data-filter="ready" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-[#FFFBF4] text-[#6E5D50] border border-[#EADBC8]">
+          Готовые (<span id="countReady">0</span>)
+        </button>
+        <button data-filter="picked_up" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-[#FFFBF4] text-[#6E5D50] border border-[#EADBC8]">
+          Забранные (<span id="countPickedUp">0</span>)
+        </button>
+        <button data-filter="all" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-[#FFFBF4] text-[#6E5D50] border border-[#EADBC8]">
+          Все (<span id="countAll">0</span>)
+        </button>
+      </div>
+
+      <!-- Orders Queue List -->
+      <section id="bartenderOrdersList" class="space-y-3"></section>
+    </main>
+  </div>
+
+  <!-- Order Modal -->
+  <div id="orderModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#2C241E]/50 backdrop-blur-[2px]">
+    <div class="w-full sm:max-w-md bg-[#FFFBF4] border-t-2 sm:border-2 border-[#EADBC8] rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl animate-pop">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <div class="flex items-center gap-3">
+          <div id="modalEmoji" class="w-12 h-12 rounded-2xl bg-[#FDF6E9] border border-[#EADBC8] flex items-center justify-center text-2xl shrink-0">🍸</div>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-[#E06D3B]">Новый заказ</p>
+            <h3 id="modalCocktailName" class="text-lg font-extrabold text-[#2C241E] leading-tight">Дайкири</h3>
+          </div>
+        </div>
+        <button id="closeModalBtn" type="button" class="p-2 rounded-full hover:bg-[#F3E5D0] text-[#6E5D50] transition" aria-label="Закрыть">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <p id="modalIngredients" class="text-xs text-[#6E5D50] mb-4 leading-relaxed"></p>
+
+      <div class="mb-4">
+        <label for="modalCommentInput" class="block text-xs font-bold uppercase tracking-wider text-[#6E5D50] mb-1.5">
+          Пожелание к коктейлю (необязательно)
+        </label>
+        <input
+          id="modalCommentInput"
+          type="text"
+          maxlength="80"
+          placeholder="Например: поменьше льда, без сахара, покрепче..."
+          class="w-full bg-[#FDF6E9] border-2 border-[#EADBC8] focus:border-[#E06D3B] focus:outline-none rounded-xl px-4 py-3 text-sm font-medium text-[#2C241E] placeholder-[#A89686] transition"
+        />
+        <div class="flex flex-wrap gap-1.5 mt-2">
+          <button type="button" class="chip-btn text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#F3E5D0]/80 hover:bg-[#E8D5B7] text-[#5C4B3E] transition">Меньше льда</button>
+          <button type="button" class="chip-btn text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#F3E5D0]/80 hover:bg-[#E8D5B7] text-[#5C4B3E] transition">Без сахара</button>
+          <button type="button" class="chip-btn text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#F3E5D0]/80 hover:bg-[#E8D5B7] text-[#5C4B3E] transition">Покрепче</button>
+          <button type="button" class="chip-btn text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#F3E5D0]/80 hover:bg-[#E8D5B7] text-[#5C4B3E] transition">Без алкоголя</button>
+        </div>
+      </div>
+
+      <div class="flex gap-2.5">
+        <button id="cancelOrderBtn" type="button" class="flex-1 py-3.5 px-4 rounded-xl font-bold text-sm bg-[#F3E5D0] text-[#5C4B3E] hover:bg-[#E8D5B7] active:scale-95 transition">
+          Отмена
+        </button>
+        <button id="confirmOrderBtn" type="button" class="flex-[1.6] py-3.5 px-4 rounded-xl font-bold text-sm btn-primary flex items-center justify-center gap-2">
+          <span>Заказать</span>
+          <span>🎉</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal (Clear Completed) -->
+  <div id="confirmClearModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2C241E]/50 backdrop-blur-[2px]">
+    <div class="w-full max-w-sm bg-[#FFFBF4] border-2 border-[#EADBC8] rounded-3xl p-6 shadow-2xl animate-pop text-center">
+      <div class="w-12 h-12 rounded-full bg-[#E06D3B]/15 text-[#E06D3B] flex items-center justify-center text-2xl mx-auto mb-3">🧹</div>
+      <h3 class="text-lg font-extrabold text-[#2C241E] mb-1.5">Очистить забранные заказы?</h3>
+      <p class="text-sm text-[#6E5D50] mb-5">Все заказы со статусом «Забран» будут удалены из очереди. Активные и готовые заказы останутся.</p>
+      <div class="flex gap-2.5">
+        <button id="cancelClearBtn" type="button" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm bg-[#F3E5D0] text-[#5C4B3E] active:scale-95 transition">
+          Отмена
+        </button>
+        <button id="confirmClearActionBtn" type="button" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm btn-primary">
+          Очистить
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Link Modal -->
+  <div id="shareModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2C241E]/50 backdrop-blur-[2px]">
+    <div class="w-full max-w-md bg-[#FFFBF4] border-2 border-[#EADBC8] rounded-3xl p-5 sm:p-6 shadow-2xl animate-pop">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-[#FDF6E9] border border-[#EADBC8] flex items-center justify-center text-xl shrink-0">🔗</div>
+          <div>
+            <h3 class="text-lg font-extrabold text-[#2C241E] leading-tight">Поделиться ссылкой</h3>
+            <p class="text-xs text-[#6E5D50] mt-0.5">Отправьте меню гостям</p>
+          </div>
+        </div>
+        <button id="closeShareModalBtn" type="button" class="p-2 rounded-full hover:bg-[#F3E5D0] text-[#6E5D50] transition" aria-label="Закрыть">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex gap-2 mb-2.5">
+        <input
+          id="shareLinkInput"
+          type="text"
+          readonly
+          class="flex-1 min-w-0 bg-[#FDF6E9] border-2 border-[#EADBC8] focus:border-[#E06D3B] focus:outline-none rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#2C241E]"
+        />
+        <button
+          id="copyShareLinkBtn"
+          type="button"
+          class="shrink-0 btn-primary px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap"
+        >
+          Скопировать
+        </button>
+      </div>
+
+      <p class="text-[11px] text-[#8A7767] leading-relaxed mb-4">
+        Если автоматическое копирование недоступно — выделите ссылку выше и скопируйте вручную.
+      </p>
+
+      <div class="flex gap-2.5 mb-4">
+        <a
+          id="shareTelegramBtn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-1 py-3 px-3 rounded-xl font-bold text-xs sm:text-sm text-white flex items-center justify-center gap-2 transition active:scale-95"
+          style="background-color: #2AABEE;"
+        >
+          <span>Telegram</span>
+        </a>
+        <a
+          id="shareWhatsAppBtn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-1 py-3 px-3 rounded-xl font-bold text-xs sm:text-sm text-white flex items-center justify-center gap-2 transition active:scale-95"
+          style="background-color: #25D366;"
+        >
+          <span>WhatsApp</span>
+        </a>
+      </div>
+
+      <button id="doneShareModalBtn" type="button" class="w-full py-2.5 rounded-xl font-bold text-sm bg-[#F3E5D0] text-[#5C4B3E] hover:bg-[#E8D5B7] active:scale-95 transition">
+        Закрыть
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 w-[92%] max-w-sm pointer-events-none"></div>
+
+  <!-- Firebase + App Logic -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    // All 8 cocktails with exact names, ingredients, and icons
+    const COCKTAILS = [
+      {
+        id: 'daiquiri',
+        name: 'Дайкири',
+        ingredients: 'Белый ром, сок лайма или лимона, сахар, лёд.',
+        emoji: '🍸',
+        bgTint: 'rgba(107, 163, 104, 0.12)'
+      },
+      {
+        id: 'strawberry_daiquiri',
+        name: 'Клубничный дайкири',
+        ingredients: 'Белый ром, сок лайма, сахар, клубника, лёд.',
+        emoji: '🍓',
+        bgTint: 'rgba(217, 91, 102, 0.12)'
+      },
+      {
+        id: 'sex_on_the_beach',
+        name: 'Секс на пляже',
+        ingredients: 'Водка, персиковый ликёр, апельсиновый сок, клюквенный сок, лёд.',
+        emoji: '🍹',
+        bgTint: 'rgba(224, 109, 59, 0.13)'
+      },
+      {
+        id: 'mojito',
+        name: 'Мохито',
+        ingredients: 'Белый ром, мята, тростниковый сахар, свежий сок лайма, содовая, лёд.',
+        emoji: '🌿',
+        bgTint: 'rgba(89, 158, 107, 0.13)'
+      },
+      {
+        id: 'long_island',
+        name: 'Лонг-Айленд Айс Ти',
+        ingredients: 'Водка, белый ром, джин, белая текила, Куантро, сок лимона, сахар, Кока-Кола.',
+        emoji: '🥃',
+        bgTint: 'rgba(139, 90, 43, 0.12)'
+      },
+      {
+        id: 'tequila_sunrise',
+        name: 'Текила Санрайз',
+        ingredients: 'Белая текила, апельсиновый сок, гренадин, лёд.',
+        emoji: '🌅',
+        bgTint: 'rgba(229, 122, 53, 0.13)'
+      },
+      {
+        id: 'margarita',
+        name: 'Маргарита',
+        ingredients: 'Белая текила, Куантро, свежий сок лайма, соль, лёд.',
+        emoji: '🍋',
+        bgTint: 'rgba(120, 168, 91, 0.13)'
+      },
+      {
+        id: 'bloody_mary',
+        name: 'Кровавая Мэри',
+        ingredients: 'Водка, томатный сок, лимонный сок, сок лайма, ворчестерский соус, табаско, соль, перец.',
+        emoji: '🍅',
+        bgTint: 'rgba(201, 68, 56, 0.12)'
+      }
+    ];
+
+    // App State
+    let currentTab = 'guest';
+    let bartenderFilter = 'pending';
+    let soundEnabled = true;
+    let selectedCocktail = null;
+    let orders = [];
+    let knownOrderIds = new Set();
+    let isFirstSnapshot = true;
+    let guestName = '';
+    let user = null;
+    let db = null;
+    let auth = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+    // Load saved guest name from localStorage safely
+    try {
+      guestName = localStorage.getItem('dr_malogo_guest_name') || '';
+    } catch (e) {
+      guestName = '';
+    }
+
+    // DOM References
+    const guestNameInput = document.getElementById('guestNameInput');
+    const menuList = document.getElementById('menuList');
+    const myOrdersSection = document.getElementById('myOrdersSection');
+    const myOrdersList = document.getElementById('myOrdersList');
+    const myOrdersCount = document.getElementById('myOrdersCount');
+    const bartenderOrdersList = document.getElementById('bartenderOrdersList');
+    const bartenderBadge = document.getElementById('bartenderBadge');
+    const tabGuest = document.getElementById('tabGuest');
+    const tabBartender = document.getElementById('tabBartender');
+    const guestView = document.getElementById('guestView');
+    const bartenderView = document.getElementById('bartenderView');
+    const syncStatus = document.getElementById('syncStatus');
+
+    const orderModal = document.getElementById('orderModal');
+    const modalEmoji = document.getElementById('modalEmoji');
+    const modalCocktailName = document.getElementById('modalCocktailName');
+    const modalIngredients = document.getElementById('modalIngredients');
+    const modalCommentInput = document.getElementById('modalCommentInput');
+    const confirmOrderBtn = document.getElementById('confirmOrderBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const cancelOrderBtn = document.getElementById('cancelOrderBtn');
+
+    const confirmClearModal = document.getElementById('confirmClearModal');
+    const clearCompletedBtn = document.getElementById('clearCompletedBtn');
+    const cancelClearBtn = document.getElementById('cancelClearBtn');
+    const confirmClearActionBtn = document.getElementById('confirmClearActionBtn');
+
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    const soundIcon = document.getElementById('soundIcon');
+    const soundText = document.getElementById('soundText');
+
+    const shareBtn = document.getElementById('shareBtn');
+    const shareModal = document.getElementById('shareModal');
+    const closeShareModalBtn = document.getElementById('closeShareModalBtn');
+    const doneShareModalBtn = document.getElementById('doneShareModalBtn');
+    const shareLinkInput = document.getElementById('shareLinkInput');
+    const copyShareLinkBtn = document.getElementById('copyShareLinkBtn');
+    const shareTelegramBtn = document.getElementById('shareTelegramBtn');
+    const shareWhatsAppBtn = document.getElementById('shareWhatsAppBtn');
+    const toastContainer = document.getElementById('toastContainer');
+
+    guestNameInput.value = guestName;
+
+    // Web Audio API notification beep
+    function playNotificationSound() {
+      if (!soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.36);
+      } catch (e) {
+        // Ignore audio errors if blocked by autoplay policy
+      }
+    }
+
+    // Toast notification helper
+    function showToast(message, type = 'info') {
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-[#6BA368] text-white border-[#548752]',
+        orange: 'bg-[#E06D3B] text-white border-[#C85A2B]',
+        info: 'bg-[#2C241E] text-[#FDF6E9] border-[#4A3D33]',
+        error: 'bg-[#C94438] text-white border-[#A33026]'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-sm font-bold flex items-center gap-2 animate-pop ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      toastContainer.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+
+    function formatTime(createdAtMs) {
+      if (!createdAtMs) return '';
+      return new Date(createdAtMs).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Render all 8 cocktails
+    function renderMenu() {
+      menuList.innerHTML = COCKTAILS.map((c) => `
+        <article class="card-warm p-4 flex items-center justify-between gap-3.5">
+          <div class="flex items-start gap-3.5 min-w-0">
+            <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-3xl shrink-0 border border-[#EADBC8]" style="background:${c.bgTint}; min-width:52px; min-height:52px;">
+              ${c.emoji}
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-extrabold text-base sm:text-lg text-[#2C241E] leading-snug">
+                • ${escapeHtml(c.name)}
+              </h3>
+              <p class="text-xs sm:text-sm text-[#6E5D50] mt-1 leading-relaxed">
+                ${escapeHtml(c.ingredients)}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            data-cocktail-id="${c.id}"
+            class="order-open-btn shrink-0 btn-primary px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap"
+          >
+            Заказать
+          </button>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('.order-open-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openOrderModal(btn.dataset.cocktailId));
+      });
+    }
+
+    function openOrderModal(cocktailId) {
+      const nameVal = guestNameInput.value.trim();
+      if (!nameVal) {
+        guestNameInput.focus();
+        guestNameInput.classList.add('border-[#E06D3B]', 'ring-2', 'ring-[#E06D3B]/30');
+        showToast('Сначала напишите ваше имя сверху 😊', 'orange');
+        setTimeout(() => {
+          guestNameInput.classList.remove('ring-2', 'ring-[#E06D3B]/30');
+        }, 1800);
+        return;
+      }
+
+      selectedCocktail = COCKTAILS.find((c) => c.id === cocktailId);
+      if (!selectedCocktail) return;
+
+      modalEmoji.textContent = selectedCocktail.emoji;
+      modalEmoji.style.background = selectedCocktail.bgTint;
+      modalCocktailName.textContent = selectedCocktail.name;
+      modalIngredients.textContent = selectedCocktail.ingredients;
+      modalCommentInput.value = '';
+      orderModal.classList.remove('hidden');
+      setTimeout(() => modalCommentInput.focus(), 80);
+    }
+
+    function closeOrderModal() {
+      orderModal.classList.add('hidden');
+      selectedCocktail = null;
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      if (tab === 'guest') {
+        tabGuest.classList.add('tab-active');
+        tabGuest.classList.remove('tab-inactive');
+        tabBartender.classList.remove('tab-active');
+        tabBartender.classList.add('tab-inactive');
+        guestView.classList.remove('hidden');
+        bartenderView.classList.add('hidden');
+      } else {
+        tabBartender.classList.add('tab-active');
+        tabBartender.classList.remove('tab-inactive');
+        tabGuest.classList.remove('tab-active');
+        tabGuest.classList.add('tab-inactive');
+        bartenderView.classList.remove('hidden');
+        guestView.classList.add('hidden');
+      }
+      renderOrders();
+    }
+
+    function renderOrders() {
+      const pendingOrders = orders.filter((o) => o.status === 'pending');
+      const readyOrders = orders.filter((o) => o.status === 'ready');
+      const pickedUpOrders = orders.filter((o) => o.status === 'picked_up');
+
+      // Update badge on bartender tab
+      if (pendingOrders.length > 0) {
+        bartenderBadge.textContent = pendingOrders.length;
+        bartenderBadge.classList.remove('hidden');
+        bartenderBadge.classList.add('inline-flex');
+      } else {
+        bartenderBadge.classList.add('hidden');
+        bartenderBadge.classList.remove('inline-flex');
+      }
+
+      // Update filter counts
+      document.getElementById('countPending').textContent = pendingOrders.length;
+      document.getElementById('countReady').textContent = readyOrders.length;
+      document.getElementById('countPickedUp').textContent = pickedUpOrders.length;
+      document.getElementById('countAll').textContent = orders.length;
+
+      // Render Guest's "My Orders"
+      const currentNameLower = guestNameInput.value.trim().toLowerCase();
+      const myOrders = orders.filter((o) => {
+        if (currentNameLower && (o.guestName || '').trim().toLowerCase() === currentNameLower) return true;
+        if (user && o.createdByUid && o.createdByUid === user.uid) return true;
+        return false;
+      });
+
+      if (myOrders.length > 0) {
+        myOrdersSection.classList.remove('hidden');
+        myOrdersCount.textContent = myOrders.length;
+        myOrdersList.innerHTML = myOrders.map((o) => {
+          const isReady = o.status === 'ready';
+          const isPicked = o.status === 'picked_up';
+          const badgeHtml = isPicked
+            ? `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#EADBC8]/70 text-[#6E5D50]">✓ Забран</span>`
+            : isReady
+              ? `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#6BA368] text-white animate-pulse-soft">🎉 Готов!</span>`
+              : `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#D4A359]/25 text-[#8A611E]">⏳ Готовится</span>`;
+
+          return `
+            <div class="card-warm p-3.5 ${isReady ? 'border-[#6BA368] ring-2 ring-[#6BA368]/20' : ''} ${isPicked ? 'opacity-70' : ''}">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="text-2xl shrink-0">${escapeHtml(o.emoji || '🍸')}</span>
+                  <div class="min-w-0">
+                    <div class="font-extrabold text-sm text-[#2C241E] truncate">${escapeHtml(o.cocktailName)}</div>
+                    ${o.comment ? `<div class="text-xs text-[#E06D3B] font-medium mt-0.5">«${escapeHtml(o.comment)}»</div>` : ''}
+                    <div class="text-[11px] text-[#8A7767] mt-0.5">${formatTime(o.createdAtMs)}</div>
+                  </div>
+                </div>
+                <div class="shrink-0">${badgeHtml}</div>
+              </div>
+              ${!isPicked ? `
+                <div class="mt-3 pt-2.5 border-t border-[#EADBC8]/70 flex justify-end">
+                  <button
+                    type="button"
+                    data-action="pickup"
+                    data-order-id="${o.id}"
+                    class="status-action-btn text-xs font-bold px-3.5 py-2 rounded-xl ${isReady ? 'btn-lime' : 'bg-[#F3E5D0] text-[#5C4B3E] hover:bg-[#E8D5B7]'} active:scale-95 transition"
+                  >
+                    ${isReady ? '✅ Я забрал(а) заказ!' : 'Я забрал(а) заказ'}
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+      } else {
+        myOrdersSection.classList.add('hidden');
+      }
+
+      // Render Bartender Queue
+      let filtered = orders;
+      if (bartenderFilter === 'pending') filtered = pendingOrders;
+      else if (bartenderFilter === 'ready') filtered = readyOrders;
+      else if (bartenderFilter === 'picked_up') filtered = pickedUpOrders;
+
+      if (filtered.length === 0) {
+        const emptyMsgs = {
+          pending: 'Активных заказов пока нет — можно перевести дух 🍹',
+          ready: 'Нет готовых коктейлей, ожидающих выдачи',
+          picked_up: 'Забранных заказов пока нет',
+          all: 'Очередь пуста — гости ещё не заказывали'
+        };
+        bartenderOrdersList.innerHTML = `
+          <div class="card-warm p-8 text-center">
+            <div class="text-4xl mb-2">✨</div>
+            <p class="text-sm font-bold text-[#6E5D50]">${emptyMsgs[bartenderFilter] || 'Пусто'}</p>
+          </div>
+        `;
+      } else {
+        bartenderOrdersList.innerHTML = filtered.map((o) => {
+          const isPending = o.status === 'pending';
+          const isReady = o.status === 'ready';
+          const isPicked = o.status === 'picked_up';
+
+          const statusTag = isPending
+            ? `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#E06D3B]/15 text-[#C85A2B]">Готовится</span>`
+            : isReady
+              ? `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#6BA368]/20 text-[#3F703D]">Готов</span>`
+              : `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#EADBC8] text-[#6E5D50]">Забран</span>`;
+
+          return `
+            <article class="card-warm p-4 ${isPending ? 'border-[#E06D3B]/60' : isReady ? 'border-[#6BA368]/70' : 'opacity-65'}">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-base font-black text-[#2C241E]">👤 ${escapeHtml(o.guestName || 'Гость')}</span>
+                    <span class="text-[11px] font-semibold text-[#8A7767]">• ${formatTime(o.createdAtMs)}</span>
+                  </div>
+                  <div class="mt-1.5 flex items-center gap-2">
+                    <span class="text-2xl">${escapeHtml(o.emoji || '🍸')}</span>
+                    <span class="font-extrabold text-base text-[#2C241E]">${escapeHtml(o.cocktailName)}</span>
+                  </div>
+                  ${o.comment ? `
+                    <div class="mt-2 inline-block px-3 py-1.5 rounded-xl bg-[#FDF6E9] border border-[#D4A359]/60 text-xs font-bold text-[#B85426]">
+                      💬 ${escapeHtml(o.comment)}
+                    </div>
+                  ` : ''}
+                </div>
+                <div class="shrink-0">${statusTag}</div>
+              </div>
+
+              <div class="mt-3.5 pt-3 border-t border-[#EADBC8]/80 flex flex-wrap gap-2">
+                ${isPending ? `
+                  <button type="button" data-action="ready" data-order-id="${o.id}" class="status-action-btn flex-1 py-2.5 px-4 rounded-xl text-xs font-bold btn-lime flex items-center justify-center gap-1.5">
+                    <span>✓</span><span>Готово</span>
+                  </button>
+                  <button type="button" data-action="pickup" data-order-id="${o.id}" class="status-action-btn flex-1 py-2.5 px-4 rounded-xl text-xs font-bold bg-[#F3E5D0] text-[#5C4B3E] hover:bg-[#E8D5B7] active:scale-95 transition">
+                    Забрал(и)
+                  </button>
+                ` : ''}
+                ${isReady ? `
+                  <button type="button" data-action="pickup" data-order-id="${o.id}" class="status-action-btn flex-1 py-2.5 px-4 rounded-xl text-xs font-bold btn-primary flex items-center justify-center gap-1.5">
+                    <span>🤝</span><span>Забрал(и)</span>
+                  </button>
+                  <button type="button" data-action="pending" data-order-id="${o.id}" class="status-action-btn py-2.5 px-3.5 rounded-xl text-xs font-bold bg-[#F3E5D0] text-[#6E5D50] hover:bg-[#E8D5B7] active:scale-95 transition">
+                    Назад
+                  </button>
+                ` : ''}
+                ${isPicked ? `
+                  <button type="button" data-action="ready" data-order-id="${o.id}" class="status-action-btn py-2 px-3.5 rounded-xl text-xs font-bold bg-[#F3E5D0] text-[#6E5D50] hover:bg-[#E8D5B7] active:scale-95 transition">
+                    Вернуть в «Готовые»
+                  </button>
+                ` : ''}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      document.querySelectorAll('.status-action-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const orderId = btn.dataset.orderId;
+          const action = btn.dataset.action;
+          const statusMap = {
+            ready: 'ready',
+            pickup: 'picked_up',
+            pending: 'pending'
+          };
+          if (statusMap[action]) updateOrderStatus(orderId, statusMap[action]);
+        });
+      });
+    }
+
+    // Create Order in Firestore
+    async function submitOrder() {
+      if (!selectedCocktail) return;
+      const nameVal = guestNameInput.value.trim();
+      if (!nameVal) {
+        showToast('Укажите ваше имя', 'orange');
+        return;
+      }
+      if (!user || !db) {
+        showToast('Ещё подключаемся к базе, попробуйте через секунду...', 'info');
+        return;
+      }
+
+      const commentVal = modalCommentInput.value.trim();
+      confirmOrderBtn.disabled = true;
+      confirmOrderBtn.classList.add('opacity-70');
+
+      try {
+        try {
+          localStorage.setItem('dr_malogo_guest_name', nameVal);
+        } catch (e) {}
+
+        const ordersRef = collection(db, 'artifacts', appId, 'public', 'data', 'cocktail_orders');
+        await addDoc(ordersRef, {
+          guestName: nameVal,
+          cocktailId: selectedCocktail.id,
+          cocktailName: selectedCocktail.name,
+          emoji: selectedCocktail.emoji,
+          comment: commentVal,
+          status: 'pending',
+          createdAtMs: Date.now(),
+          createdAt: serverTimestamp(),
+          createdByUid: user.uid
+        });
+
+        const orderedName = selectedCocktail.name;
+        closeOrderModal();
+        showToast(`Заказ «${orderedName}» отправлен бармену! 🍹`, 'success');
+      } catch (err) {
+        console.error('Order submit error:', err);
+        showToast('Не удалось отправить заказ. Проверьте связь.', 'error');
+      } finally {
+        confirmOrderBtn.disabled = false;
+        confirmOrderBtn.classList.remove('opacity-70');
+      }
+    }
+
+    // Update Order Status in Firestore
+    async function updateOrderStatus(orderId, newStatus) {
+      if (!user || !db) return;
+      try {
+        const orderRef = doc(db, 'artifacts', appId, 'public', 'data', 'cocktail_orders', orderId);
+        await updateDoc(orderRef, {
+          status: newStatus,
+          updatedAtMs: Date.now()
+        });
+        if (newStatus === 'ready') {
+          showToast('Отмечено «Готово» — гость уже видит! ✅', 'success');
+        } else if (newStatus === 'picked_up') {
+          showToast('Заказ отмечен как забранный 🤝', 'info');
+        }
+      } catch (err) {
+        console.error('Status update error:', err);
+        showToast('Не удалось обновить статус заказа.', 'error');
+      }
+    }
+
+    // Clear all picked_up orders
+    async function clearCompletedOrders() {
+      if (!user || !db) return;
+      const toDelete = orders.filter((o) => o.status === 'picked_up');
+      if (toDelete.length === 0) {
+        confirmClearModal.classList.add('hidden');
+        showToast('Нет забранных заказов для очистки', 'info');
+        return;
+      }
+
+      confirmClearActionBtn.disabled = true;
+      try {
+        await Promise.all(
+          toDelete.map((o) => deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'cocktail_orders', o.id)))
+        );
+        confirmClearModal.classList.add('hidden');
+        showToast(`Удалено забранных заказов: ${toDelete.length}`, 'success');
+      } catch (err) {
+        console.error('Clear completed error:', err);
+        showToast('Не удалось очистить заказы.', 'error');
+      } finally {
+        confirmClearActionBtn.disabled = false;
+      }
+    }
+
+    // Reliable multi-level clipboard copy helper
+    async function copyTextSafely(text) {
+      // Level 1: modern Clipboard API
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (e) {
+        // Proceed to Level 2
+      }
+
+      // Level 2: hidden textarea + document.execCommand('copy')
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        textarea.setSelectionRange(0, text.length);
+        const success = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        return Boolean(success);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function openShareModal(url, alreadyCopied = false) {
+      const shareText = 'Выбирай и заказывай коктейли прямо с телефона! 🍸🎉';
+      shareLinkInput.value = url;
+      shareTelegramBtn.href = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(shareText)}`;
+      shareWhatsAppBtn.href = `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${url}`)}`;
+
+      if (alreadyCopied) {
+        copyShareLinkBtn.textContent = 'Скопировано!';
+        copyShareLinkBtn.classList.remove('btn-primary');
+        copyShareLinkBtn.classList.add('btn-lime');
+      } else {
+        copyShareLinkBtn.textContent = 'Скопировать';
+        copyShareLinkBtn.classList.add('btn-primary');
+        copyShareLinkBtn.classList.remove('btn-lime');
+      }
+
+      shareModal.classList.remove('hidden');
+      setTimeout(() => {
+        shareLinkInput.focus();
+        shareLinkInput.select();
+        shareLinkInput.setSelectionRange(0, url.length);
+      }, 60);
+    }
+
+    function closeShareModal() {
+      shareModal.classList.add('hidden');
+    }
+
+    // Event Listeners
+    tabGuest.addEventListener('click', () => switchTab('guest'));
+    tabBartender.addEventListener('click', () => switchTab('bartender'));
+
+    guestNameInput.addEventListener('input', () => {
+      try {
+        localStorage.setItem('dr_malogo_guest_name', guestNameInput.value.trim());
+      } catch (e) {}
+      renderOrders();
+    });
+
+    closeModalBtn.addEventListener('click', closeOrderModal);
+    cancelOrderBtn.addEventListener('click', closeOrderModal);
+    orderModal.addEventListener('click', (e) => {
+      if (e.target === orderModal) closeOrderModal();
+    });
+    confirmOrderBtn.addEventListener('click', submitOrder);
+    modalCommentInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') submitOrder();
+    });
+
+    document.querySelectorAll('.chip-btn').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const text = chip.textContent.trim();
+        const cur = modalCommentInput.value.trim();
+        modalCommentInput.value = cur ? `${cur}, ${text.toLowerCase()}` : text;
+        modalCommentInput.focus();
+      });
+    });
+
+    // Bartender filter buttons
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        bartenderFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          b.classList.remove('bg-[#2C241E]', 'text-[#FDF6E9]', 'shadow-sm');
+          b.classList.add('bg-[#FFFBF4]', 'text-[#6E5D50]', 'border', 'border-[#EADBC8]');
+        });
+        btn.classList.add('bg-[#2C241E]', 'text-[#FDF6E9]', 'shadow-sm');
+        btn.classList.remove('bg-[#FFFBF4]', 'text-[#6E5D50]', 'border', 'border-[#EADBC8]');
+        renderOrders();
+      });
+    });
+
+    // Sound toggle
+    soundToggleBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundIcon.textContent = soundEnabled ? '🔔' : '🔕';
+      soundText.textContent = soundEnabled ? 'Звук: Вкл' : 'Звук: Выкл';
+      if (soundEnabled) playNotificationSound();
+    });
+
+    // Clear completed modal
+    clearCompletedBtn.addEventListener('click', () => {
+      confirmClearModal.classList.remove('hidden');
+    });
+    cancelClearBtn.addEventListener('click', () => {
+      confirmClearModal.classList.add('hidden');
+    });
+    confirmClearModal.addEventListener('click', (e) => {
+      if (e.target === confirmClearModal) confirmClearModal.classList.add('hidden');
+    });
+    confirmClearActionBtn.addEventListener('click', clearCompletedOrders);
+
+    // Share modal listeners
+    shareBtn.addEventListener('click', async () => {
+      const url = window.location.href;
+      const copied = await copyTextSafely(url);
+      if (copied) {
+        showToast('Ссылка скопирована! Скидывайте в чат гостям 🎉', 'success');
+      }
+      openShareModal(url, copied);
+    });
+
+    closeShareModalBtn.addEventListener('click', closeShareModal);
+    doneShareModalBtn.addEventListener('click', closeShareModal);
+    shareModal.addEventListener('click', (e) => {
+      if (e.target === shareModal) closeShareModal();
+    });
+
+    shareLinkInput.addEventListener('click', () => {
+      shareLinkInput.select();
+      shareLinkInput.setSelectionRange(0, shareLinkInput.value.length);
+    });
+
+    copyShareLinkBtn.addEventListener('click', async () => {
+      const url = shareLinkInput.value || window.location.href;
+      const copied = await copyTextSafely(url);
+      if (copied) {
+        copyShareLinkBtn.textContent = 'Скопировано!';
+        copyShareLinkBtn.classList.remove('btn-primary');
+        copyShareLinkBtn.classList.add('btn-lime');
+        showToast('Ссылка скопирована! Скидывайте в чат гостям 🎉', 'success');
+      } else {
+        shareLinkInput.focus();
+        shareLinkInput.select();
+        shareLinkInput.setSelectionRange(0, url.length);
+        showToast('Выделите ссылку вручную и нажмите «Копировать»', 'orange');
+      }
+    });
+
+    // Initial render of all 8 cocktails
+    renderMenu();
+
+    // Initialize Firebase & Realtime Sync (Rules 1, 2, 3)
+    async function initFirebase() {
+      if (typeof __firebase_config === 'undefined') {
+        syncStatus.classList.remove('hidden');
+        syncStatus.textContent = 'Демо-режим: онлайн-база не подключена.';
+        return;
+      }
+
+      try {
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (currentUser) => {
+          user = currentUser;
+          if (!user) return;
+          subscribeToOrders();
+        });
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        syncStatus.classList.remove('hidden');
+        syncStatus.textContent = 'Ошибка подключения к онлайн-очереди.';
+      }
+    }
+
+    function subscribeToOrders() {
+      if (!user || !db) return;
+
+      const ordersRef = collection(db, 'artifacts', appId, 'public', 'data', 'cocktail_orders');
+      onSnapshot(
+        ordersRef,
+        (snapshot) => {
+          const loaded = [];
+          snapshot.forEach((docSnap) => {
+            loaded.push({ id: docSnap.id, ...docSnap.data() });
+          });
+
+          loaded.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+
+          if (!isFirstSnapshot) {
+            const newPending = loaded.filter(
+              (o) => !knownOrderIds.has(o.id) && o.status === 'pending'
+            );
+            if (newPending.length > 0) {
+              const latest = newPending[0];
+              playNotificationSound();
+              if (currentTab === 'bartender') {
+                showToast(`Новый заказ: ${latest.guestName} — ${latest.cocktailName}! 🍸`, 'orange');
+              }
+            }
+          }
+
+          knownOrderIds = new Set(loaded.map((o) => o.id));
+          isFirstSnapshot = false;
+          orders = loaded;
+          syncStatus.classList.add('hidden');
+          renderOrders();
+        },
+        (error) => {
+          console.error('Firestore onSnapshot error:', error);
+          syncStatus.classList.remove('hidden');
+          syncStatus.textContent = 'Потеряна связь с очередью заказов.';
+        }
+      );
+    }
+
+    initFirebase();
+  </script>
+</body>
+</html>
