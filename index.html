@@ -1181,18 +1181,13 @@ async function initFirebase() {
       subscribeToOrders();
     });
 
-await signInAnonymously(auth);
+    await signInAnonymously(auth);
   } catch (err) {
-    console.error('Firebase init error:', err);
-    syncStatus.classList.remove('hidden');
-    syncStatus.textContent = 'Ошибка подключения к онлайн-очереди.';
+    console.error("Firebase init error:", err);
+    syncStatus.classList.remove("hidden");
+    syncStatus.textContent = "Ошибка подключения к онлайн-очереди.";
   }
 }
-
-    function subscribeToOrders() {
-      if (!user || !db) return;
-
-      const ordersRef = collection(db, 'artifacts', appId, 'public', 'data', 'cocktail_orders');
       onSnapshot(
         ordersRef,
         (snapshot) => {
