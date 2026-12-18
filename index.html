@@ -1182,12 +1182,10 @@ async function initFirebase() {
     });
 
     await signInAnonymously(auth);
-  } catch (err) {
     console.error(err);
     syncStatus.classList.remove('hidden');
     syncStatus.textContent = 'Ошибка подключения к Firebase: ' + err.message;
   }
-}
       } catch (err) {
         console.error('Firebase init error:', err);
         syncStatus.classList.remove('hidden');
