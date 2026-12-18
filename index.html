@@ -1154,31 +1154,40 @@
     // Initial render of all 8 cocktails
     renderMenu();
 
-    // Initialize Firebase & Realtime Sync (Rules 1, 2, 3)
-    async function initFirebase() {
-      if (typeof __firebase_config === 'undefined') {
-        syncStatus.classList.remove('hidden');
-        syncStatus.textContent = 'Демо-режим: онлайн-база не подключена.';
-        return;
-      }
+   // Initialize Firebase & Realtime Sync (Rules 1, 2, 3)
+async function initFirebase() {
+  try {
+    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
+    const { getAuth, signInAnonymously, onAuthStateChanged } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js");
+    const { getFirestore } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
 
-      try {
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
+    const firebaseConfig = {
+      apiKey: "AIzaSyD-9N_cDIg0F9e5lXk-dJLbzGnb_-KpPBo",
+      authDomain: "cocktails-party-2e62f.firebaseapp.com",
+      projectId: "cocktails-party-2e62f",
+      storageBucket: "cocktails-party-2e62f.firebasestorage.app",
+      messagingSenderId: "1043226615656",
+      appId: "1:1043226615656:web:067a5a1ab77aefdfd9c0dd",
+      measurementId: "G-T5NBTF39E7"
+    };
 
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
+    const app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db = getFirestore(app);
 
-        onAuthStateChanged(auth, (currentUser) => {
-          user = currentUser;
-          if (!user) return;
-          subscribeToOrders();
-        });
+    onAuthStateChanged(auth, (currentUser) => {
+      user = currentUser;
+      if (!user) return;
+      subscribeToOrders();
+    });
+
+    await signInAnonymously(auth);
+  } catch (err) {
+    console.error(err);
+    syncStatus.classList.remove('hidden');
+    syncStatus.textContent = 'Ошибка подключения к Firebase: ' + err.message;
+  }
+}
       } catch (err) {
         console.error('Firebase init error:', err);
         syncStatus.classList.remove('hidden');
