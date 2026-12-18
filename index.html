@@ -448,81 +448,18 @@
   <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 w-[92%] max-w-sm pointer-events-none"></div>
 
   <!-- Firebase + App Logic -->
-  <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
-    import {
-      getFirestore,
-      collection,
-      addDoc,
-      updateDoc,
-      deleteDoc,
-      doc,
-      onSnapshot,
-      serverTimestamp
-    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
-
-    // All 8 cocktails with exact names, ingredients, and icons
+<script type="module">
     const COCKTAILS = [
-      {
-        id: 'daiquiri',
-        name: 'Дайкири',
-        ingredients: 'Белый ром, сок лайма или лимона, сахар, лёд.',
-        emoji: '🍸',
-        bgTint: 'rgba(107, 163, 104, 0.12)'
-      },
-      {
-        id: 'strawberry_daiquiri',
-        name: 'Клубничный дайкири',
-        ingredients: 'Белый ром, сок лайма, сахар, клубника, лёд.',
-        emoji: '🍓',
-        bgTint: 'rgba(217, 91, 102, 0.12)'
-      },
-      {
-        id: 'sex_on_the_beach',
-        name: 'Секс на пляже',
-        ingredients: 'Водка, персиковый ликёр, апельсиновый сок, клюквенный сок, лёд.',
-        emoji: '🍹',
-        bgTint: 'rgba(224, 109, 59, 0.13)'
-      },
-      {
-        id: 'mojito',
-        name: 'Мохито',
-        ingredients: 'Белый ром, мята, тростниковый сахар, свежий сок лайма, содовая, лёд.',
-        emoji: '🌿',
-        bgTint: 'rgba(89, 158, 107, 0.13)'
-      },
-      {
-        id: 'long_island',
-        name: 'Лонг-Айленд Айс Ти',
-        ingredients: 'Водка, белый ром, джин, белая текила, Куантро, сок лимона, сахар, Кока-Кола.',
-        emoji: '🥃',
-        bgTint: 'rgba(139, 90, 43, 0.12)'
-      },
-      {
-        id: 'tequila_sunrise',
-        name: 'Текила Санрайз',
-        ingredients: 'Белая текила, апельсиновый сок, гренадин, лёд.',
-        emoji: '🌅',
-        bgTint: 'rgba(229, 122, 53, 0.13)'
-      },
-      {
-        id: 'margarita',
-        name: 'Маргарита',
-        ingredients: 'Белая текила, Куантро, свежий сок лайма, соль, лёд.',
-        emoji: '🍋',
-        bgTint: 'rgba(120, 168, 91, 0.13)'
-      },
-      {
-        id: 'bloody_mary',
-        name: 'Кровавая Мэри',
-        ingredients: 'Водка, томатный сок, лимонный сок, сок лайма, ворчестерский соус, табаско, соль, перец.',
-        emoji: '🍅',
-        bgTint: 'rgba(201, 68, 56, 0.12)'
-      }
+      { id: 'daiquiri', name: 'Дайкири', ingredients: 'Белый ром, сок лайма или лимона, сахар, лёд.', emoji: '🍸', bgTint: 'rgba(107, 163, 104, 0.12)' },
+      { id: 'strawberry_daiquiri', name: 'Клубничный дайкири', ingredients: 'Белый ром, сок лайма, сахар, клубника, лёд.', emoji: '🍓', bgTint: 'rgba(217, 91, 102, 0.12)' },
+      { id: 'sex_on_the_beach', name: 'Секс на пляже', ingredients: 'Водка, персиковый ликёр, апельсиновый сок, клюквенный сок, лёд.', emoji: '🍹', bgTint: 'rgba(224, 109, 59, 0.13)' },
+      { id: 'mojito', name: 'Мохито', ingredients: 'Белый ром, мята, тростниковый сахар, свежий сок лайма, содовая, лёд.', emoji: '🌿', bgTint: 'rgba(89, 158, 107, 0.13)' },
+      { id: 'long_island', name: 'Лонг-Айленд Айс Ти', ingredients: 'Водка, белый ром, джин, белая текила, Куантро, сок лимона, сахар, Кока-Кола.', emoji: '🥃', bgTint: 'rgba(139, 90, 43, 0.12)' },
+      { id: 'tequila_sunrise', name: 'Текила Санрайз', ingredients: 'Белая текила, апельсиновый сок, гренадин, лёд.', emoji: '🌅', bgTint: 'rgba(229, 122, 53, 0.13)' },
+      { id: 'margarita', name: 'Маргарита', ingredients: 'Белая текила, Куантро, свежий сок лайма, соль, лёд.', emoji: '🍋', bgTint: 'rgba(120, 168, 91, 0.13)' },
+      { id: 'bloody_mary', name: 'Кровавая Мэри', ingredients: 'Водка, томатный сок, лимонный сок, сок лайма, ворчестерский соус, табаско, соль, перец.', emoji: '🍅', bgTint: 'rgba(201, 68, 56, 0.12)' }
     ];
 
-    // App State
     let currentTab = 'guest';
     let bartenderFilter = 'pending';
     let soundEnabled = true;
@@ -532,18 +469,13 @@
     let isFirstSnapshot = true;
     let guestName = '';
     let user = null;
-    let db = null;
     let auth = null;
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    let db = null;
+    let fs = null;
+    const appId = 'cocktails-party-2e62f';
 
-    // Load saved guest name from localStorage safely
-    try {
-      guestName = localStorage.getItem('dr_malogo_guest_name') || '';
-    } catch (e) {
-      guestName = '';
-    }
+    try { guestName = localStorage.getItem('dr_malogo_guest_name') || ''; } catch (e) {}
 
-    // DOM References
     const guestNameInput = document.getElementById('guestNameInput');
     const menuList = document.getElementById('menuList');
     const myOrdersSection = document.getElementById('myOrdersSection');
@@ -587,7 +519,6 @@
 
     guestNameInput.value = guestName;
 
-    // Web Audio API notification beep
     function playNotificationSound() {
       if (!soundEnabled) return;
       try {
@@ -595,7 +526,6 @@
         if (!AudioCtx) return;
         const ctx = new AudioCtx();
         const now = ctx.currentTime;
-
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
@@ -604,17 +534,13 @@
         gain.gain.setValueAtTime(0.001, now);
         gain.gain.exponentialRampToValueAtTime(0.18, now + 0.03);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(now);
         osc.stop(now + 0.36);
-      } catch (e) {
-        // Ignore audio errors if blocked by autoplay policy
-      }
+      } catch (e) {}
     }
 
-    // Toast notification helper
     function showToast(message, type = 'info') {
       const toast = document.createElement('div');
       const colors = {
@@ -626,7 +552,6 @@
       toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-sm font-bold flex items-center gap-2 animate-pop ${colors[type] || colors.info}`;
       toast.textContent = message;
       toastContainer.appendChild(toast);
-
       setTimeout(() => {
         toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
         toast.style.opacity = '0';
@@ -642,14 +567,10 @@
 
     function escapeHtml(str) {
       return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
     }
 
-    // Render all 8 cocktails
     function renderMenu() {
       menuList.innerHTML = COCKTAILS.map((c) => `
         <article class="card-warm p-4 flex items-center justify-between gap-3.5">
@@ -658,19 +579,11 @@
               ${c.emoji}
             </div>
             <div class="min-w-0">
-              <h3 class="font-extrabold text-base sm:text-lg text-[#2C241E] leading-snug">
-                • ${escapeHtml(c.name)}
-              </h3>
-              <p class="text-xs sm:text-sm text-[#6E5D50] mt-1 leading-relaxed">
-                ${escapeHtml(c.ingredients)}
-              </p>
+              <h3 class="font-extrabold text-base sm:text-lg text-[#2C241E] leading-snug">${escapeHtml(c.name)}</h3>
+              <p class="text-xs sm:text-sm text-[#6E5D50] mt-1 leading-relaxed">${escapeHtml(c.ingredients)}</p>
             </div>
           </div>
-          <button
-            type="button"
-            data-cocktail-id="${c.id}"
-            class="order-open-btn shrink-0 btn-primary px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap"
-          >
+          <button type="button" data-cocktail-id="${c.id}" class="order-open-btn shrink-0 btn-primary px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap">
             Заказать
           </button>
         </article>
@@ -685,17 +598,11 @@
       const nameVal = guestNameInput.value.trim();
       if (!nameVal) {
         guestNameInput.focus();
-        guestNameInput.classList.add('border-[#E06D3B]', 'ring-2', 'ring-[#E06D3B]/30');
         showToast('Сначала напишите ваше имя сверху 😊', 'orange');
-        setTimeout(() => {
-          guestNameInput.classList.remove('ring-2', 'ring-[#E06D3B]/30');
-        }, 1800);
         return;
       }
-
       selectedCocktail = COCKTAILS.find((c) => c.id === cocktailId);
       if (!selectedCocktail) return;
-
       modalEmoji.textContent = selectedCocktail.emoji;
       modalEmoji.style.background = selectedCocktail.bgTint;
       modalCocktailName.textContent = selectedCocktail.name;
@@ -712,21 +619,13 @@
 
     function switchTab(tab) {
       currentTab = tab;
-      if (tab === 'guest') {
-        tabGuest.classList.add('tab-active');
-        tabGuest.classList.remove('tab-inactive');
-        tabBartender.classList.remove('tab-active');
-        tabBartender.classList.add('tab-inactive');
-        guestView.classList.remove('hidden');
-        bartenderView.classList.add('hidden');
-      } else {
-        tabBartender.classList.add('tab-active');
-        tabBartender.classList.remove('tab-inactive');
-        tabGuest.classList.remove('tab-active');
-        tabGuest.classList.add('tab-inactive');
-        bartenderView.classList.remove('hidden');
-        guestView.classList.add('hidden');
-      }
+      const isGuest = tab === 'guest';
+      tabGuest.classList.toggle('tab-active', isGuest);
+      tabGuest.classList.toggle('tab-inactive', !isGuest);
+      tabBartender.classList.toggle('tab-active', !isGuest);
+      tabBartender.classList.toggle('tab-inactive', isGuest);
+      guestView.classList.toggle('hidden', !isGuest);
+      bartenderView.classList.toggle('hidden', isGuest);
       renderOrders();
     }
 
@@ -735,7 +634,6 @@
       const readyOrders = orders.filter((o) => o.status === 'ready');
       const pickedUpOrders = orders.filter((o) => o.status === 'picked_up');
 
-      // Update badge on bartender tab
       if (pendingOrders.length > 0) {
         bartenderBadge.textContent = pendingOrders.length;
         bartenderBadge.classList.remove('hidden');
@@ -745,19 +643,16 @@
         bartenderBadge.classList.remove('inline-flex');
       }
 
-      // Update filter counts
       document.getElementById('countPending').textContent = pendingOrders.length;
       document.getElementById('countReady').textContent = readyOrders.length;
       document.getElementById('countPickedUp').textContent = pickedUpOrders.length;
       document.getElementById('countAll').textContent = orders.length;
 
-      // Render Guest's "My Orders"
       const currentNameLower = guestNameInput.value.trim().toLowerCase();
-      const myOrders = orders.filter((o) => {
-        if (currentNameLower && (o.guestName || '').trim().toLowerCase() === currentNameLower) return true;
-        if (user && o.createdByUid && o.createdByUid === user.uid) return true;
-        return false;
-      });
+      const myOrders = orders.filter((o) =>
+        (currentNameLower && (o.guestName || '').trim().toLowerCase() === currentNameLower) ||
+        (user && o.createdByUid && o.createdByUid === user.uid)
+      );
 
       if (myOrders.length > 0) {
         myOrdersSection.classList.remove('hidden');
@@ -770,7 +665,6 @@
             : isReady
               ? `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#6BA368] text-white animate-pulse-soft">🎉 Готов!</span>`
               : `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#D4A359]/25 text-[#8A611E]">⏳ Готовится</span>`;
-
           return `
             <div class="card-warm p-3.5 ${isReady ? 'border-[#6BA368] ring-2 ring-[#6BA368]/20' : ''} ${isPicked ? 'opacity-70' : ''}">
               <div class="flex items-start justify-between gap-2">
@@ -786,12 +680,7 @@
               </div>
               ${!isPicked ? `
                 <div class="mt-3 pt-2.5 border-t border-[#EADBC8]/70 flex justify-end">
-                  <button
-                    type="button"
-                    data-action="pickup"
-                    data-order-id="${o.id}"
-                    class="status-action-btn text-xs font-bold px-3.5 py-2 rounded-xl ${isReady ? 'btn-lime' : 'bg-[#F3E5D0] text-[#5C4B3E] hover:bg-[#E8D5B7]'} active:scale-95 transition"
-                  >
+                  <button type="button" data-action="pickup" data-order-id="${o.id}" class="status-action-btn text-xs font-bold px-3.5 py-2 rounded-xl ${isReady ? 'btn-lime' : 'bg-[#F3E5D0] text-[#5C4B3E] hover:bg-[#E8D5B7]'} active:scale-95 transition">
                     ${isReady ? '✅ Я забрал(а) заказ!' : 'Я забрал(а) заказ'}
                   </button>
                 </div>
@@ -803,7 +692,6 @@
         myOrdersSection.classList.add('hidden');
       }
 
-      // Render Bartender Queue
       let filtered = orders;
       if (bartenderFilter === 'pending') filtered = pendingOrders;
       else if (bartenderFilter === 'ready') filtered = readyOrders;
@@ -816,24 +704,17 @@
           picked_up: 'Забранных заказов пока нет',
           all: 'Очередь пуста — гости ещё не заказывали'
         };
-        bartenderOrdersList.innerHTML = `
-          <div class="card-warm p-8 text-center">
-            <div class="text-4xl mb-2">✨</div>
-            <p class="text-sm font-bold text-[#6E5D50]">${emptyMsgs[bartenderFilter] || 'Пусто'}</p>
-          </div>
-        `;
+        bartenderOrdersList.innerHTML = `<div class="card-warm p-8 text-center"><div class="text-4xl mb-2">✨</div><p class="text-sm font-bold text-[#6E5D50]">${emptyMsgs[bartenderFilter]}</p></div>`;
       } else {
         bartenderOrdersList.innerHTML = filtered.map((o) => {
           const isPending = o.status === 'pending';
           const isReady = o.status === 'ready';
           const isPicked = o.status === 'picked_up';
-
           const statusTag = isPending
             ? `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#E06D3B]/15 text-[#C85A2B]">Готовится</span>`
             : isReady
               ? `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#6BA368]/20 text-[#3F703D]">Готов</span>`
               : `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#EADBC8] text-[#6E5D50]">Забран</span>`;
-
           return `
             <article class="card-warm p-4 ${isPending ? 'border-[#E06D3B]/60' : isReady ? 'border-[#6BA368]/70' : 'opacity-65'}">
               <div class="flex items-start justify-between gap-3">
@@ -846,36 +727,21 @@
                     <span class="text-2xl">${escapeHtml(o.emoji || '🍸')}</span>
                     <span class="font-extrabold text-base text-[#2C241E]">${escapeHtml(o.cocktailName)}</span>
                   </div>
-                  ${o.comment ? `
-                    <div class="mt-2 inline-block px-3 py-1.5 rounded-xl bg-[#FDF6E9] border border-[#D4A359]/60 text-xs font-bold text-[#B85426]">
-                      💬 ${escapeHtml(o.comment)}
-                    </div>
-                  ` : ''}
+                  ${o.comment ? `<div class="mt-2 inline-block px-3 py-1.5 rounded-xl bg-[#FDF6E9] border border-[#D4A359]/60 text-xs font-bold text-[#B85426]">💬 ${escapeHtml(o.comment)}</div>` : ''}
                 </div>
                 <div class="shrink-0">${statusTag}</div>
               </div>
-
               <div class="mt-3.5 pt-3 border-t border-[#EADBC8]/80 flex flex-wrap gap-2">
                 ${isPending ? `
-                  <button type="button" data-action="ready" data-order-id="${o.id}" class="status-action-btn flex-1 py-2.5 px-4 rounded-xl text-xs font-bold btn-lime flex items-center justify-center gap-1.5">
-                    <span>✓</span><span>Готово</span>
-                  </button>
-                  <button type="button" data-action="pickup" data-order-id="${o.id}" class="status-action-btn flex-1 py-2.5 px-4 rounded-xl text-xs font-bold bg-[#F3E5D0] text-[#5C4B3E] hover:bg-[#E8D5B7] active:scale-95 transition">
-                    Забрал(и)
-                  </button>
+                  <button type="button" data-action="ready" data-order-id="${o.id}" class="status-action-btn flex-1 py-2.5 px-4 rounded-xl text-xs font-bold btn-lime flex items-center justify-center gap-1.5"><span>✓</span><span>Готово</span></button>
+                  <button type="button" data-action="pickup" data-order-id="${o.id}" class="status-action-btn flex-1 py-2.5 px-4 rounded-xl text-xs font-bold bg-[#F3E5D0] text-[#5C4B3E] hover:bg-[#E8D5B7] active:scale-95 transition">Забрал(и)</button>
                 ` : ''}
                 ${isReady ? `
-                  <button type="button" data-action="pickup" data-order-id="${o.id}" class="status-action-btn flex-1 py-2.5 px-4 rounded-xl text-xs font-bold btn-primary flex items-center justify-center gap-1.5">
-                    <span>🤝</span><span>Забрал(и)</span>
-                  </button>
-                  <button type="button" data-action="pending" data-order-id="${o.id}" class="status-action-btn py-2.5 px-3.5 rounded-xl text-xs font-bold bg-[#F3E5D0] text-[#6E5D50] hover:bg-[#E8D5B7] active:scale-95 transition">
-                    Назад
-                  </button>
+                  <button type="button" data-action="pickup" data-order-id="${o.id}" class="status-action-btn flex-1 py-2.5 px-4 rounded-xl text-xs font-bold btn-primary flex items-center justify-center gap-1.5"><span>🤝</span><span>Забрал(и)</span></button>
+                  <button type="button" data-action="pending" data-order-id="${o.id}" class="status-action-btn py-2.5 px-3.5 rounded-xl text-xs font-bold bg-[#F3E5D0] text-[#6E5D50] hover:bg-[#E8D5B7] active:scale-95 transition">Назад</button>
                 ` : ''}
                 ${isPicked ? `
-                  <button type="button" data-action="ready" data-order-id="${o.id}" class="status-action-btn py-2 px-3.5 rounded-xl text-xs font-bold bg-[#F3E5D0] text-[#6E5D50] hover:bg-[#E8D5B7] active:scale-95 transition">
-                    Вернуть в «Готовые»
-                  </button>
+                  <button type="button" data-action="ready" data-order-id="${o.id}" class="status-action-btn py-2 px-3.5 rounded-xl text-xs font-bold bg-[#F3E5D0] text-[#6E5D50] hover:bg-[#E8D5B7] active:scale-95 transition">Вернуть в «Готовые»</button>
                 ` : ''}
               </div>
             </article>
@@ -885,53 +751,34 @@
 
       document.querySelectorAll('.status-action-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const orderId = btn.dataset.orderId;
-          const action = btn.dataset.action;
-          const statusMap = {
-            ready: 'ready',
-            pickup: 'picked_up',
-            pending: 'pending'
-          };
-          if (statusMap[action]) updateOrderStatus(orderId, statusMap[action]);
+          const map = { ready: 'ready', pickup: 'picked_up', pending: 'pending' };
+          if (map[btn.dataset.action]) updateOrderStatus(btn.dataset.orderId, map[btn.dataset.action]);
         });
       });
     }
 
-    // Create Order in Firestore
     async function submitOrder() {
       if (!selectedCocktail) return;
       const nameVal = guestNameInput.value.trim();
-      if (!nameVal) {
-        showToast('Укажите ваше имя', 'orange');
-        return;
-      }
-      if (!user || !db) {
-        showToast('Ещё подключаемся к базе, попробуйте через секунду...', 'info');
-        return;
-      }
+      if (!nameVal) return showToast('Укажите ваше имя', 'orange');
+      if (!user || !db || !fs) return showToast('Ещё подключаемся к базе...', 'info');
 
-      const commentVal = modalCommentInput.value.trim();
       confirmOrderBtn.disabled = true;
       confirmOrderBtn.classList.add('opacity-70');
-
       try {
-        try {
-          localStorage.setItem('dr_malogo_guest_name', nameVal);
-        } catch (e) {}
-
-        const ordersRef = collection(db, 'artifacts', appId, 'public', 'data', 'cocktail_orders');
-        await addDoc(ordersRef, {
+        try { localStorage.setItem('dr_malogo_guest_name', nameVal); } catch (e) {}
+        const ordersRef = fs.collection(db, 'artifacts', appId, 'public', 'data', 'cocktail_orders');
+        await fs.addDoc(ordersRef, {
           guestName: nameVal,
           cocktailId: selectedCocktail.id,
           cocktailName: selectedCocktail.name,
           emoji: selectedCocktail.emoji,
-          comment: commentVal,
+          comment: modalCommentInput.value.trim(),
           status: 'pending',
           createdAtMs: Date.now(),
-          createdAt: serverTimestamp(),
+          createdAt: fs.serverTimestamp(),
           createdByUid: user.uid
         });
-
         const orderedName = selectedCocktail.name;
         closeOrderModal();
         showToast(`Заказ «${orderedName}» отправлен бармену! 🍹`, 'success');
@@ -944,41 +791,29 @@
       }
     }
 
-    // Update Order Status in Firestore
     async function updateOrderStatus(orderId, newStatus) {
-      if (!user || !db) return;
+      if (!user || !db || !fs) return;
       try {
-        const orderRef = doc(db, 'artifacts', appId, 'public', 'data', 'cocktail_orders', orderId);
-        await updateDoc(orderRef, {
-          status: newStatus,
-          updatedAtMs: Date.now()
-        });
-        if (newStatus === 'ready') {
-          showToast('Отмечено «Готово» — гость уже видит! ✅', 'success');
-        } else if (newStatus === 'picked_up') {
-          showToast('Заказ отмечен как забранный 🤝', 'info');
-        }
+        const orderRef = fs.doc(db, 'artifacts', appId, 'public', 'data', 'cocktail_orders', orderId);
+        await fs.updateDoc(orderRef, { status: newStatus, updatedAtMs: Date.now() });
+        if (newStatus === 'ready') showToast('Отмечено «Готово» — гость уже видит! ✅', 'success');
+        else if (newStatus === 'picked_up') showToast('Заказ отмечен как забранный 🤝', 'info');
       } catch (err) {
         console.error('Status update error:', err);
         showToast('Не удалось обновить статус заказа.', 'error');
       }
     }
 
-    // Clear all picked_up orders
     async function clearCompletedOrders() {
-      if (!user || !db) return;
+      if (!user || !db || !fs) return;
       const toDelete = orders.filter((o) => o.status === 'picked_up');
       if (toDelete.length === 0) {
         confirmClearModal.classList.add('hidden');
-        showToast('Нет забранных заказов для очистки', 'info');
-        return;
+        return showToast('Нет забранных заказов для очистки', 'info');
       }
-
       confirmClearActionBtn.disabled = true;
       try {
-        await Promise.all(
-          toDelete.map((o) => deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'cocktail_orders', o.id)))
-        );
+        await Promise.all(toDelete.map((o) => fs.deleteDoc(fs.doc(db, 'artifacts', appId, 'public', 'data', 'cocktail_orders', o.id))));
         confirmClearModal.classList.add('hidden');
         showToast(`Удалено забранных заказов: ${toDelete.length}`, 'success');
       } catch (err) {
@@ -989,37 +824,24 @@
       }
     }
 
-    // Reliable multi-level clipboard copy helper
     async function copyTextSafely(text) {
-      // Level 1: modern Clipboard API
       try {
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        if (navigator.clipboard?.writeText) {
           await navigator.clipboard.writeText(text);
           return true;
         }
-      } catch (e) {
-        // Proceed to Level 2
-      }
-
-      // Level 2: hidden textarea + document.execCommand('copy')
+      } catch (e) {}
       try {
-        const textarea = document.createElement('textarea');
-        textarea.value = text;
-        textarea.setAttribute('readonly', '');
-        textarea.style.position = 'fixed';
-        textarea.style.top = '-9999px';
-        textarea.style.left = '-9999px';
-        textarea.style.opacity = '0';
-        document.body.appendChild(textarea);
-        textarea.focus();
-        textarea.select();
-        textarea.setSelectionRange(0, text.length);
-        const success = document.execCommand('copy');
-        document.body.removeChild(textarea);
-        return Boolean(success);
-      } catch (e) {
-        return false;
-      }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return Boolean(ok);
+      } catch (e) { return false; }
     }
 
     function openShareModal(url, alreadyCopied = false) {
@@ -1027,50 +849,25 @@
       shareLinkInput.value = url;
       shareTelegramBtn.href = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(shareText)}`;
       shareWhatsAppBtn.href = `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${url}`)}`;
-
-      if (alreadyCopied) {
-        copyShareLinkBtn.textContent = 'Скопировано!';
-        copyShareLinkBtn.classList.remove('btn-primary');
-        copyShareLinkBtn.classList.add('btn-lime');
-      } else {
-        copyShareLinkBtn.textContent = 'Скопировать';
-        copyShareLinkBtn.classList.add('btn-primary');
-        copyShareLinkBtn.classList.remove('btn-lime');
-      }
-
+      copyShareLinkBtn.textContent = alreadyCopied ? 'Скопировано!' : 'Скопировать';
+      copyShareLinkBtn.classList.toggle('btn-primary', !alreadyCopied);
+      copyShareLinkBtn.classList.toggle('btn-lime', alreadyCopied);
       shareModal.classList.remove('hidden');
-      setTimeout(() => {
-        shareLinkInput.focus();
-        shareLinkInput.select();
-        shareLinkInput.setSelectionRange(0, url.length);
-      }, 60);
     }
 
-    function closeShareModal() {
-      shareModal.classList.add('hidden');
-    }
+    function closeShareModal() { shareModal.classList.add('hidden'); }
 
-    // Event Listeners
     tabGuest.addEventListener('click', () => switchTab('guest'));
     tabBartender.addEventListener('click', () => switchTab('bartender'));
-
     guestNameInput.addEventListener('input', () => {
-      try {
-        localStorage.setItem('dr_malogo_guest_name', guestNameInput.value.trim());
-      } catch (e) {}
+      try { localStorage.setItem('dr_malogo_guest_name', guestNameInput.value.trim()); } catch (e) {}
       renderOrders();
     });
-
     closeModalBtn.addEventListener('click', closeOrderModal);
     cancelOrderBtn.addEventListener('click', closeOrderModal);
-    orderModal.addEventListener('click', (e) => {
-      if (e.target === orderModal) closeOrderModal();
-    });
+    orderModal.addEventListener('click', (e) => { if (e.target === orderModal) closeOrderModal(); });
     confirmOrderBtn.addEventListener('click', submitOrder);
-    modalCommentInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') submitOrder();
-    });
-
+    modalCommentInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') submitOrder(); });
     document.querySelectorAll('.chip-btn').forEach((chip) => {
       chip.addEventListener('click', () => {
         const text = chip.textContent.trim();
@@ -1079,8 +876,6 @@
         modalCommentInput.focus();
       });
     });
-
-    // Bartender filter buttons
     document.querySelectorAll('.filter-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         bartenderFilter = btn.dataset.filter;
@@ -1093,48 +888,25 @@
         renderOrders();
       });
     });
-
-    // Sound toggle
     soundToggleBtn.addEventListener('click', () => {
       soundEnabled = !soundEnabled;
       soundIcon.textContent = soundEnabled ? '🔔' : '🔕';
       soundText.textContent = soundEnabled ? 'Звук: Вкл' : 'Звук: Выкл';
       if (soundEnabled) playNotificationSound();
     });
-
-    // Clear completed modal
-    clearCompletedBtn.addEventListener('click', () => {
-      confirmClearModal.classList.remove('hidden');
-    });
-    cancelClearBtn.addEventListener('click', () => {
-      confirmClearModal.classList.add('hidden');
-    });
-    confirmClearModal.addEventListener('click', (e) => {
-      if (e.target === confirmClearModal) confirmClearModal.classList.add('hidden');
-    });
+    clearCompletedBtn.addEventListener('click', () => confirmClearModal.classList.remove('hidden'));
+    cancelClearBtn.addEventListener('click', () => confirmClearModal.classList.add('hidden'));
+    confirmClearModal.addEventListener('click', (e) => { if (e.target === confirmClearModal) confirmClearModal.classList.add('hidden'); });
     confirmClearActionBtn.addEventListener('click', clearCompletedOrders);
-
-    // Share modal listeners
     shareBtn.addEventListener('click', async () => {
       const url = window.location.href;
       const copied = await copyTextSafely(url);
-      if (copied) {
-        showToast('Ссылка скопирована! Скидывайте в чат гостям 🎉', 'success');
-      }
+      if (copied) showToast('Ссылка скопирована! Скидывайте в чат гостям 🎉', 'success');
       openShareModal(url, copied);
     });
-
     closeShareModalBtn.addEventListener('click', closeShareModal);
     doneShareModalBtn.addEventListener('click', closeShareModal);
-    shareModal.addEventListener('click', (e) => {
-      if (e.target === shareModal) closeShareModal();
-    });
-
-    shareLinkInput.addEventListener('click', () => {
-      shareLinkInput.select();
-      shareLinkInput.setSelectionRange(0, shareLinkInput.value.length);
-    });
-
+    shareModal.addEventListener('click', (e) => { if (e.target === shareModal) closeShareModal(); });
     copyShareLinkBtn.addEventListener('click', async () => {
       const url = shareLinkInput.value || window.location.href;
       const copied = await copyTextSafely(url);
@@ -1143,74 +915,29 @@
         copyShareLinkBtn.classList.remove('btn-primary');
         copyShareLinkBtn.classList.add('btn-lime');
         showToast('Ссылка скопирована! Скидывайте в чат гостям 🎉', 'success');
-      } else {
-        shareLinkInput.focus();
-        shareLinkInput.select();
-        shareLinkInput.setSelectionRange(0, url.length);
-        showToast('Выделите ссылку вручную и нажмите «Копировать»', 'orange');
       }
     });
 
-    // Initial render of all 8 cocktails
     renderMenu();
 
-   // Initialize Firebase & Realtime Sync (Rules 1, 2, 3)
-async function initFirebase() {
-  try {
-    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
-    const { getAuth, signInAnonymously, onAuthStateChanged } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js");
-    const { getFirestore } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyD-9N_cDIg0F9e5lXk-dJLbzGnb_-KpPBo",
-      authDomain: "cocktails-party-2e62f.firebaseapp.com",
-      projectId: "cocktails-party-2e62f",
-      storageBucket: "cocktails-party-2e62f.firebasestorage.app",
-      messagingSenderId: "1043226615656",
-      appId: "1:1043226615656:web:067a5a1ab77aefdfd9c0dd",
-      measurementId: "G-T5NBTF39E7"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    auth = getAuth(app);
-    db = getFirestore(app);
-
-    onAuthStateChanged(auth, (currentUser) => {
-      user = currentUser;
-      if (!user) return;
-      subscribeToOrders();
-    });
-
-    await signInAnonymously(auth);
-  } catch (err) {
-    console.error("Firebase init error:", err);
-    syncStatus.classList.remove("hidden");
-    syncStatus.textContent = "Ошибка подключения к онлайн-очереди.";
-  }
-}
-      onSnapshot(
+    function subscribeToOrders() {
+      if (!user || !db || !fs) return;
+      const ordersRef = fs.collection(db, 'artifacts', appId, 'public', 'data', 'cocktail_orders');
+      fs.onSnapshot(
         ordersRef,
         (snapshot) => {
           const loaded = [];
-          snapshot.forEach((docSnap) => {
-            loaded.push({ id: docSnap.id, ...docSnap.data() });
-          });
-
+          snapshot.forEach((docSnap) => loaded.push({ id: docSnap.id, ...docSnap.data() }));
           loaded.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-
           if (!isFirstSnapshot) {
-            const newPending = loaded.filter(
-              (o) => !knownOrderIds.has(o.id) && o.status === 'pending'
-            );
+            const newPending = loaded.filter((o) => !knownOrderIds.has(o.id) && o.status === 'pending');
             if (newPending.length > 0) {
-              const latest = newPending[0];
               playNotificationSound();
               if (currentTab === 'bartender') {
-                showToast(`Новый заказ: ${latest.guestName} — ${latest.cocktailName}! 🍸`, 'orange');
+                showToast(`Новый заказ: ${newPending[0].guestName} — ${newPending[0].cocktailName}! 🍸`, 'orange');
               }
             }
           }
-
           knownOrderIds = new Set(loaded.map((o) => o.id));
           isFirstSnapshot = false;
           orders = loaded;
@@ -1223,6 +950,41 @@ async function initFirebase() {
           syncStatus.textContent = 'Потеряна связь с очередью заказов.';
         }
       );
+    }
+
+    async function initFirebase() {
+      try {
+        const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js');
+        const { getAuth, signInAnonymously, onAuthStateChanged } = await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js');
+        const firestoreMod = await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js');
+
+        const firebaseConfig = {
+          apiKey: 'AIzaSyD-9N_cDIg0F9e5lXk-dJLbzGnb_-KpPBo',
+          authDomain: 'cocktails-party-2e62f.firebaseapp.com',
+          projectId: 'cocktails-party-2e62f',
+          storageBucket: 'cocktails-party-2e62f.firebasestorage.app',
+          messagingSenderId: '1043226615656',
+          appId: '1:1043226615656:web:067a5a1ab77aefdfd9c0dd',
+          measurementId: 'G-T5NBTF39E7'
+        };
+
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = firestoreMod.getFirestore(app);
+        fs = firestoreMod;
+
+        onAuthStateChanged(auth, (currentUser) => {
+          user = currentUser;
+          if (!user) return;
+          subscribeToOrders();
+        });
+
+        await signInAnonymously(auth);
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        syncStatus.classList.remove('hidden');
+        syncStatus.textContent = 'Ошибка подключения к онлайн-очереди.';
+      }
     }
 
     initFirebase();
