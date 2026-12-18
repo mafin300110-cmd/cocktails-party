@@ -1181,17 +1181,13 @@ async function initFirebase() {
       subscribeToOrders();
     });
 
-    await signInAnonymously(auth);
-    console.error(err);
+await signInAnonymously(auth);
+  } catch (err) {
+    console.error('Firebase init error:', err);
     syncStatus.classList.remove('hidden');
-    syncStatus.textContent = 'Ошибка подключения к Firebase: ' + err.message;
+    syncStatus.textContent = 'Ошибка подключения к онлайн-очереди.';
   }
-      } catch (err) {
-        console.error('Firebase init error:', err);
-        syncStatus.classList.remove('hidden');
-        syncStatus.textContent = 'Ошибка подключения к онлайн-очереди.';
-      }
-    }
+}
 
     function subscribeToOrders() {
       if (!user || !db) return;
